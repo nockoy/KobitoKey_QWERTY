@@ -93,7 +93,7 @@
 
     input-processors =
         <&sensor_rotation_right>,
-        <&zip_temp_layer 3 5000>; /* オートマウスレイヤーの指定とトラボ操作及びマウスボタン押下後に滞留する時間 */
+        <&zip_temp_layer 3 5000>; /* オートマウスレイヤーの指定と、トラボ操作が止まってから滞留する時間 */
 
     /* K長押し(layer4)中は右トラボをスクロールに切り替える。
        ZMKのlayer overrideは、マッチすると process-next が無い限り上の
@@ -120,16 +120,30 @@
 /* オートマウスレイヤーを「解除しない」キー位置のリスト。
    ここに載っていないキーを押すと即座に layer3 が剥がれ、
    下のレイヤーのバインディングが発火してしまう。
-   layer3 にマウスボタン等を増やしたら、必ずここにも位置番号を追加すること。 */
+   layer3 に何かマッピングしたら、必ずここにも位置番号を追加すること。
+   ＝ layer3 で &trans 以外になっている位置は、原則すべてここに並ぶ。
+   （なお除外位置を押しても5秒のタイマーは延長されない。延長されるのはトラボ操作のみ） */
 &zip_temp_layer {
     excluded-positions = <
-        6   /* row0: &mkp MB1 */
+        5   /* row0: &kp LG(R) */
+        6   /* row0: &kp LG(LA(LEFT))  タブ戻る */
         7   /* row0: &mkp MB3 */
-        8   /* row0: &mkp MB2 */
+        8   /* row0: &kp LG(LA(RIGHT)) タブ進む */
+        9   /* row0: &kp LG(T) */
+
         16  /* row1: &mkp MB1 */
         /* 17 (row1のK) はあえて除外しない。AML中でもKを押した瞬間に layer3 が剥がれ、
            layer0 の &lt_scroll 4 K が発火してスクロールに入れるようにするため。 */
         18  /* row1: &mkp MB2 */
+        19  /* row1: &kp LG(W) */
+
+        26  /* row2: &mkp MB4 */
+        27  /* row2: &kp LG(M) */
+        28  /* row2: &mkp MB5 */
+        29  /* row2: &kp LG(LS(T)) */
+
         33  /* row3: &mkp LCLK */
+        34  /* row3: &to 0  除外しないと layer3 が先に剥がれて
+                   layer0 の &mt LEFT_SHIFT LANG2 が誤爆する */
     >;
 };
