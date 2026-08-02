@@ -71,10 +71,11 @@
 
     /* 左トラボはスクロール専用。
        ゲイン比 cpi/除数 = 1600/120 ≒ 13.3 で、旧設定(200/15)と体感速度は同じ。
-       cpi を上げて除数も上げてある分、端数処理が効いてスクロールが滑らかになる。 */
+       cpi を上げて除数も上げてある分、端数処理が効いてスクロールが滑らかになる。
+       横スクロールは以前 zip_x_scaler で1/3に落としていたが、遅すぎたので撤去。
+       今は縦横とも同じゲイン。斜め誤爆が気になったら <&zip_x_scaler 1 2> あたりで戻せる。 */
     input-processors =
             <&sensor_rotation_left>,
-            <&zip_x_scaler 1 3>,   /* 横スクロールは縦の1/3の効き（斜め誤爆よけ） */
             <&zip_xy_to_scroll_mapper>,
             <&zip_scroll_scaler 1 120>,
             <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>;
@@ -101,19 +102,20 @@
        スクロール中にオートマウスレイヤーが誤発動することもない。
        その代わり sensor_rotation_right はこちらにも明示的に並べる必要がある。
 
-       スクロールの向きは左トラボと揃えてある。右トラボは KobitoKey_right.overlay の
-       tb_right_split 側で既に Y が反転済みなので、左と同じ物理方向にするには
-       ここでの Y_INVERT は「かけない」のが正解（X_INVERT だけ）。
+       向きは実機で合わせた結果 Y_INVERT のみ（左は X|Y 両反転）。
+       右トラボは tb_right_split 側で既に Y が反転されており、さらに左右で
+       センサーの実装向きが X 方向に鏡像になっているため、左とは違う組み合わせになる。
+       理屈で当てにいかず、実機で1軸ずつ確認するのが早い。
 
-       除数45は左と体感速度を合わせた値。左: cpi1600/120 ≒ 13.3、右: cpi600/45 ≒ 13.3。 */
+       除数45は左と体感速度を合わせた値。左: cpi1600/120 ≒ 13.3、右: cpi600/45 ≒ 13.3。
+       横スクロールの1/3減衰は左に合わせて撤去済み（縦横とも同じゲイン）。 */
     scroll_mode {
         layers = <4>;
         input-processors =
             <&sensor_rotation_right>,
-            <&zip_x_scaler 1 3>,   /* 横スクロールは縦の1/3の効き（左トラボと同じ） */
             <&zip_xy_to_scroll_mapper>,
             <&zip_scroll_scaler 1 45>,
-            <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT)>;
+            <&zip_scroll_transform (INPUT_TRANSFORM_Y_INVERT)>;
     };
 };
 
