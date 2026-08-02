@@ -38,10 +38,10 @@
 
         default_layer {
             bindings = <
-&kp Q             &kp W             &kp E          &kp R      &kp T                 &kp Y        &kp U        &kp I      &kp O      &kp P
-&kp A             &kp S             &kp D          &kp F      &kp G                 &kp H        &kp J        &kp K      &kp L      &kp ENTER
-&kp Z             &kp X             &kp C          &kp V      &kp B                 &kp N        &kp M        &kp COMMA  &kp DOT    &kp MINUS
-&kp LEFT_COMMAND  &kp LEFT_CONTROL  &kp BACKSPACE  &mkp LCLK  &mt LEFT_SHIFT LANG2  &lt 2 LANG1  &lt 1 SPACE  &kp RSHFT  &kp RSHFT  &mt LALT SLASH
+&kp Q             &kp W             &kp E          &kp R      &kp T                 &kp Y        &kp U        &kp I       &kp O      &kp P
+&kp A             &kp S             &kp D          &kp F      &kp G                 &kp H        &kp J        &kp K       &kp L      &kp ENTER
+&kp Z             &kp X             &kp C          &kp V      &kp B                 &kp N        &kp M        &kp COMMA   &kp DOT    &kp MINUS
+&kp LEFT_COMMAND  &kp LEFT_CONTROL  &kp BACKSPACE  &mkp LCLK  &mt LEFT_SHIFT LANG2  &lt 2 LANG1  &lt 1 SPACE  &kp DELETE  &kp RSHFT  &mt LALT SLASH
             >;
         };
 
@@ -68,10 +68,10 @@
         layer3 {
             label = "MOUSE";
             bindings = <
-&trans     &trans  &trans    &trans    &trans  &trans  &mkp MB1  &mkp MB3  &mkp MB2  &trans
-&trans     &trans  &trans    &trans    &trans  &trans  &mkp MB1  &mkp MB3  &mkp MB2  &trans
-&trans     &trans  &trans    &trans    &trans  &trans  &trans    &trans    &trans    &trans
-&kp LSHFT  &trans  &kp LCMD  &kp LALT  &to 0   &trans  &trans    &trans    &to 0     &kp RALT
+&trans     &trans  &trans    &trans     &trans  &trans  &mkp MB1  &mkp MB3  &mkp MB2  &trans
+&trans     &trans  &trans    &trans     &trans  &trans  &mkp MB1  &mkp MB3  &mkp MB2  &trans
+&trans     &trans  &trans    &trans     &trans  &trans  &trans    &trans    &trans    &trans
+&kp LSHFT  &trans  &kp LCMD  &mkp LCLK  &to 0   &trans  &trans    &trans    &to 0     &kp RALT
             >;
         };
     };
