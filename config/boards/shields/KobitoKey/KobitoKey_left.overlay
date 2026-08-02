@@ -37,7 +37,10 @@
         reg = <0>;
         spi-max-frequency = <2000000>;
         irq-gpios = <&gpio0 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
-        cpi = <200>; /* センサー感度 */
+        /* センサー感度。スクロール用途なので後段で大きく割る（下の zip_scroll_scaler 参照）。
+           cpi と除数を同じ倍率で引き上げると、体感の速さは据え置きのまま
+           センサーが1レポートで返しうる最大デルタ(±2047)の暴れ幅だけを縮められる。 */
+        cpi = <1600>;
 
 
         evt-type = <INPUT_EV_REL>;
@@ -66,39 +69,20 @@
     status = "okay";
     device = <&tb_left>;
 
+    /* 左トラボはスクロール専用。
+       ゲイン比 cpi/除数 = 1600/120 ≒ 13.3 で、旧設定(200/15)と体感速度は同じ。
+       1レポート最大デルタが化けるノッチ数は 2047/15≒136 → 2047/120≒17 に圧縮。 */
     input-processors =
             <&sensor_rotation_left>,
-            <&zip_x_scaler 0 1>,
-            <&zip_y_scaler 1 15>,
+            <&zip_x_scaler 1 3>,   /* 横スクロールは縦の1/3の効き（斜め誤爆よけ） */
             <&zip_xy_to_scroll_mapper>,
-            <&zip_scroll_transform INPUT_TRANSFORM_Y_INVERT>,
-            <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>;
+            <&zip_scroll_scaler 1 120>,
+            <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>;
     };
-
-/ {
-  /omit-if-no-ref/ zip_temp_layer: zip_temp_layer {
-    compatible = "zmk,input-processor-temp-layer";
-    #input-processor-cells = <2>;
-    require-prior-idle-ms = <350>; /* キー押下後、何msオートマウスレイヤに入らないようにするか、誤爆防止 */
-  };
-};
 
 &tb_right_listener {
     status = "okay";
 
     input-processors =
-        <&sensor_rotation_right>,
-        <&zip_temp_layer 3 5000>; /* オートマウスレイヤーの指定とトラボ操作及びマウスボタン押下後に滞留する時間 */
-};
-
-&zip_temp_layer {
-    excluded-positions = <
-        6
-        7
-        8
-        30
-        32
-        33
-        39
-    >;
+        <&sensor_rotation_right>;
 };
