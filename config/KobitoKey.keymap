@@ -84,7 +84,7 @@
             label = "MOUSE";
             bindings = <
 &trans  &trans  &trans  &trans     &trans  &kp LG(R)  &kp LG(LA(LEFT_ARROW))  &mkp MB3   &kp LG(LA(RIGHT_ARROW))  &kp LG(T)
-&trans  &trans  &trans  &trans     &trans  &trans     &mkp MB1                &trans     &mkp MB2                 &kp LG(W)
+&trans  &trans  &trans  &trans     &trans  &trans     &mkp MB1                &trans     &mkp MB2                 &trans
 &trans  &trans  &trans  &trans     &trans  &trans     &mkp MB4                &kp LG(M)  &mkp MB5                 &kp LG(LS(T))
 &trans  &trans  &trans  &mkp LCLK  &to 0   &trans     &trans                  &trans     &trans                   &trans
             >;
