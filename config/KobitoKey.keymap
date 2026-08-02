@@ -8,6 +8,7 @@
     behaviors {
         /* K長押しで右トラボをスクロール化（layer4）。タップは普通の K。
            tap-preferred + require-prior-idle-ms で、タイピング中の誤ホールドを防ぐ。 */
+
         lt_scroll: layer_tap_scroll {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -52,10 +53,10 @@
 
         default_layer {
             bindings = <
-&kp Q             &kp W             &kp E          &kp R      &kp T                 &kp Y        &kp U        &kp I       &kp O      &kp P
+&kp Q             &kp W             &kp E          &kp R      &kp T                 &kp Y        &kp U        &kp I           &kp O      &kp P
 &kp A             &kp S             &kp D          &kp F      &kp G                 &kp H        &kp J        &lt_scroll 4 K  &kp L      &kp ENTER
-&kp Z             &kp X             &kp C          &kp V      &kp B                 &kp N        &kp M        &kp COMMA   &kp DOT    &kp MINUS
-&kp LEFT_COMMAND  &kp LEFT_CONTROL  &kp BACKSPACE  &mkp LCLK  &mt LEFT_SHIFT LANG2  &lt 2 LANG1  &lt 1 SPACE  &kp DELETE  &kp RSHFT  &mt LALT SLASH
+&kp Z             &kp X             &kp C          &kp V      &kp B                 &kp N        &kp M        &kp COMMA       &kp DOT    &kp MINUS
+&kp LEFT_COMMAND  &kp LEFT_CONTROL  &kp BACKSPACE  &mkp LCLK  &mt LEFT_SHIFT LANG2  &lt 2 LANG1  &lt 1 SPACE  &kp DELETE      &kp RSHFT  &mt LALT SLASH
             >;
         };
 
@@ -82,23 +83,24 @@
         layer3 {
             label = "MOUSE";
             bindings = <
-&trans     &trans  &trans    &trans     &trans  &trans  &mkp MB1  &mkp MB3  &mkp MB2  &trans
-&trans     &trans  &trans    &trans     &trans  &trans  &mkp MB1  &trans    &mkp MB2  &trans
-&trans     &trans  &trans    &trans     &trans  &trans  &trans    &trans    &trans    &trans
-&trans     &trans  &trans    &mkp LCLK  &to 0   &trans  &trans    &trans    &to 0     &trans
+&trans  &trans  &trans  &trans     &trans  &kp LG(R)  &kp LG(LA(LEFT_ARROW))  &mkp MB3   &kp LG(LA(RIGHT_ARROW))  &kp LG(T)
+&trans  &trans  &trans  &trans     &trans  &trans     &mkp MB1                &trans     &mkp MB2                 &kp LG(W)
+&trans  &trans  &trans  &trans     &trans  &trans     &mkp MB4                &kp LG(M)  &mkp MB5                 &kp LG(LS(T))
+&trans  &trans  &trans  &mkp LCLK  &to 0   &trans     &trans                  &trans     &trans                   &trans
             >;
         };
 
         /* K長押し中だけ有効。全部 &trans なのでキーの挙動は下のレイヤーのまま。
            このレイヤーが乗っている間だけ右トラボがスクロールになる
            （KobitoKey_left.overlay の tb_right_listener / scroll_mode 参照）。 */
+
         layer4 {
             label = "SCROLL";
             bindings = <
-&trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans    &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
         };
     };
