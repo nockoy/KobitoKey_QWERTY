@@ -127,7 +127,8 @@
         7   /* row0: &mkp MB3 */
         8   /* row0: &mkp MB2 */
         16  /* row1: &mkp MB1 */
-        17  /* row1: &mkp MB3 */
+        /* 17 (row1のK) はあえて除外しない。AML中でもKを押した瞬間に layer3 が剥がれ、
+           layer0 の &lt_scroll 4 K が発火してスクロールに入れるようにするため。 */
         18  /* row1: &mkp MB2 */
         33  /* row3: &mkp LCLK */
     >;
