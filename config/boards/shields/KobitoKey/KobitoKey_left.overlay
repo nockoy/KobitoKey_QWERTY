@@ -78,7 +78,7 @@
             <&sensor_rotation_left>,
             <&zip_xy_to_scroll_mapper>,
             <&zip_scroll_scaler 1 120>,
-            <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT | INPUT_TRANSFORM_Y_INVERT)>;
+            <&zip_scroll_transform (INPUT_TRANSFORM_Y_INVERT)>;
     };
 
 / {
@@ -102,7 +102,7 @@
        スクロール中にオートマウスレイヤーが誤発動することもない。
        その代わり sensor_rotation_right はこちらにも明示的に並べる必要がある。
 
-       向きは実機で合わせた結果 Y_INVERT のみ（左は X|Y 両反転）。
+       向きは実機で合わせた結果 Y_INVERT のみ（左も現在は Y_INVERT のみ）。
        右トラボは tb_right_split 側で既に Y が反転されており、さらに左右で
        センサーの実装向きが X 方向に鏡像になっているため、左とは違う組み合わせになる。
        理屈で当てにいかず、実機で1軸ずつ確認するのが早い。
