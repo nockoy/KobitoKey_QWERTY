@@ -108,9 +108,6 @@
         16  /* row1: &mkp MB1 */
         17  /* row1: &mkp MB3 */
         18  /* row1: &mkp MB2 */
-        30
-        32
-        33
-        39
+        33  /* row3: &mkp LCLK */
     >;
 };
