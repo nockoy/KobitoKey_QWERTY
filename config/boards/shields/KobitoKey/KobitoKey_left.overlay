@@ -94,6 +94,27 @@
     input-processors =
         <&sensor_rotation_right>,
         <&zip_temp_layer 3 5000>; /* オートマウスレイヤーの指定とトラボ操作及びマウスボタン押下後に滞留する時間 */
+
+    /* K長押し(layer4)中は右トラボをスクロールに切り替える。
+       ZMKのlayer overrideは、マッチすると process-next が無い限り上の
+       input-processors を実行しない。つまりここでは zip_temp_layer が走らないので、
+       スクロール中にオートマウスレイヤーが誤発動することもない。
+       その代わり sensor_rotation_right はこちらにも明示的に並べる必要がある。
+
+       スクロールの向きは左トラボと揃えてある。右トラボは KobitoKey_right.overlay の
+       tb_right_split 側で既に Y が反転済みなので、左と同じ物理方向にするには
+       ここでの Y_INVERT は「かけない」のが正解（X_INVERT だけ）。
+
+       除数45は左と体感速度を合わせた値。左: cpi1600/120 ≒ 13.3、右: cpi600/45 ≒ 13.3。 */
+    scroll_mode {
+        layers = <4>;
+        input-processors =
+            <&sensor_rotation_right>,
+            <&zip_x_scaler 1 3>,   /* 横スクロールは縦の1/3の効き（左トラボと同じ） */
+            <&zip_xy_to_scroll_mapper>,
+            <&zip_scroll_scaler 1 45>,
+            <&zip_scroll_transform (INPUT_TRANSFORM_X_INVERT)>;
+    };
 };
 
 /* オートマウスレイヤーを「解除しない」キー位置のリスト。
